@@ -1,0 +1,70 @@
+# RexDuels kits.
+#
+# Write a kit by hand with item lines, or stand in game with the items on you and run
+# /duel kit save <name> to save your whole inventory, armor and off hand included.
+#
+# An item line is the item name, then any of:
+#   a number               how many, e.g. "GOLDEN_APPLE 6"
+#   enchantment:level      e.g. "DIAMOND_SWORD sharpness:2 unbreaking:3"
+#   potion:<type>          e.g. "SPLASH_POTION potion:strong_healing"
+#   name:<text>            item name, _ becomes a space, e.g. "STICK name:<gold>Magic_Stick"
+#   unbreakable
+#
+# display-name  shown in messages and the kit menu, MiniMessage
+# icon          item shown in the kit menu
+# slot          menu slot, or -1 to place it in the next free slot
+# permission    leave empty so everyone can use it
+kits:
+  sword:
+    display-name: "<aqua>Sword"
+    icon: DIAMOND_SWORD
+    slot: 11
+    permission: ""
+    items:
+      - "DIAMOND_SWORD sharpness:1 unbreakable"
+      - "GOLDEN_APPLE 4"
+      - "COOKED_BEEF 16"
+    armor:
+      helmet: "DIAMOND_HELMET protection:1 unbreakable"
+      chestplate: "DIAMOND_CHESTPLATE protection:1 unbreakable"
+      leggings: "DIAMOND_LEGGINGS protection:1 unbreakable"
+      boots: "DIAMOND_BOOTS protection:1 unbreakable"
+    offhand: "SHIELD unbreakable"
+  archer:
+    display-name: "<green>Archer"
+    icon: BOW
+    slot: 13
+    permission: ""
+    items:
+      - "BOW power:2 infinity:1 unbreakable"
+      - "IRON_SWORD unbreakable"
+      - "COOKED_BEEF 16"
+      - "ARROW"
+    armor:
+      helmet: "CHAINMAIL_HELMET unbreakable"
+      chestplate: "CHAINMAIL_CHESTPLATE unbreakable"
+      leggings: "CHAINMAIL_LEGGINGS unbreakable"
+      boots: "CHAINMAIL_BOOTS unbreakable"
+  potion:
+    display-name: "<light_purple>Potion"
+    icon: SPLASH_POTION
+    slot: 15
+    permission: ""
+    items:
+      - "DIAMOND_SWORD sharpness:2 unbreakable"
+      - "ENDER_PEARL 8"
+      - "POTION potion:strong_swiftness"
+      - "COOKED_BEEF 16"
+      - "SPLASH_POTION potion:strong_healing"
+      - "SPLASH_POTION potion:strong_healing"
+      - "SPLASH_POTION potion:strong_healing"
+      - "SPLASH_POTION potion:strong_healing"
+      - "SPLASH_POTION potion:strong_healing"
+      - "SPLASH_POTION potion:strong_healing"
+      - "SPLASH_POTION potion:strong_healing"
+      - "SPLASH_POTION potion:strong_healing"
+    armor:
+      helmet: "DIAMOND_HELMET protection:2 unbreakable"
+      chestplate: "DIAMOND_CHESTPLATE protection:2 unbreakable"
+      leggings: "DIAMOND_LEGGINGS protection:2 unbreakable"
+      boots: "DIAMOND_BOOTS protection:2 unbreakable"

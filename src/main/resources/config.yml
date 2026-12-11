@@ -1,0 +1,213 @@
+config-version: 1
+
+settings:
+  enabled: true
+  # How long a duel request waits for an answer.
+  request-timeout-seconds: 60
+  # /duel <player> with no kit opens the kit menu. Set to false to use default-kit instead.
+  kit-menu: true
+  default-kit: sword
+  # Players in these worlds can't send or accept duel requests.
+  disabled-worlds: []
+  # How many players /duel top shows.
+  top-size: 10
+
+duel:
+  countdown-seconds: 5
+  # Players can look around but not walk during the countdown.
+  freeze-during-countdown: true
+  # The duel ends in a draw after this long. 0 means no limit.
+  time-limit-seconds: 300
+  # Seconds the winner stays in the arena before both players are sent back.
+  end-delay-seconds: 3
+  # The losing hit ends the duel instead of killing the player, so there's no death screen.
+  # A player holding a totem still uses it.
+  prevent-death: true
+  allow-item-drop: false
+  allow-build: false
+  hunger: true
+  # Only the commands below, and /duel itself, work during a duel.
+  # Players with rexduels.bypass.commands can use any command.
+  block-commands: true
+  allowed-commands:
+    - msg
+    - tell
+    - r
+    - reply
+  # Tell the whole server who won.
+  broadcast-result: true
+
+wager:
+  # Players can put Vault money on a duel: /duel <player> [kit] <amount>
+  # Both players pay the same amount when the duel starts. The winner gets both, minus the tax.
+  # A draw, a cancelled duel or a server stop gives both players their money back.
+  enabled: true
+  min: 10
+  # 0 means no maximum.
+  max: 0
+  tax-percent: 0
+  compact-numbers: true
+  currency-format: "${amount}"
+
+titles:
+  countdown: "<yellow>{seconds}"
+  countdown-subtitle: "<gray>vs <white>{opponent}"
+  fight: "<red><bold>FIGHT!"
+  fight-subtitle: ""
+
+menu:
+  title: "<dark_gray>Pick a kit for <white>{target}"
+  rows: 3
+  filler: GRAY_STAINED_GLASS_PANE
+  kit-name: "{kit}"
+  kit-lore:
+    - "<gray>Click to challenge <white>{target}<gray>."
+    - "<gray>Wager: <white>{wager}"
+  locked-lore:
+    - "<red>You can't use this kit."
+
+# Use vanilla sound keys, for example entity.player.levelup
+sounds:
+  request:
+    enabled: true
+    sound: block.note_block.pling
+    volume: 1.0
+    pitch: 1.4
+  accept:
+    enabled: true
+    sound: block.note_block.bell
+    volume: 1.0
+    pitch: 1.2
+  deny:
+    enabled: true
+    sound: block.note_block.bass
+    volume: 1.0
+    pitch: 0.8
+  countdown:
+    enabled: true
+    sound: block.note_block.hat
+    volume: 1.0
+    pitch: 1.0
+  start:
+    enabled: true
+    sound: entity.ender_dragon.growl
+    volume: 0.5
+    pitch: 1.4
+  win:
+    enabled: true
+    sound: entity.player.levelup
+    volume: 0.8
+    pitch: 1.2
+  lose:
+    enabled: true
+    sound: entity.villager.no
+    volume: 1.0
+    pitch: 1.0
+
+messages:
+  prefix: "<dark_gray>[<red>Duels</red>]</dark_gray> "
+  help-header: "<prefix><white>RexDuels"
+  help:
+    - "<gray>/duel <player> [kit] [wager] <dark_gray>- <gray>challenge a player"
+    - "<gray>/duel accept [player] <dark_gray>- <gray>accept a challenge"
+    - "<gray>/duel deny [player] <dark_gray>- <gray>decline a challenge"
+    - "<gray>/duel cancel [player] <dark_gray>- <gray>take back your challenge"
+    - "<gray>/duel forfeit <dark_gray>- <gray>give up the duel"
+    - "<gray>/duel stats [player] <dark_gray>- <gray>wins, losses and streak"
+    - "<gray>/duel top <dark_gray>- <gray>most wins"
+    - "<gray>/duel kits <dark_gray>- <gray>list the kits"
+    - "<gray>/duel toggle <dark_gray>- <gray>turn challenges on or off"
+  help-admin:
+    - "<gray>/duel arena create|setspawn|delete|enable|disable|tp|list <dark_gray>- <gray>arenas"
+    - "<gray>/duel kit save|delete|list <dark_gray>- <gray>save your inventory as a kit"
+    - "<gray>/duel stop <player> <dark_gray>- <gray>end a duel, money back"
+    - "<gray>/duel reload <dark_gray>- <gray>reload config, kits and arenas"
+  stats:
+    - "<prefix><white>{player}<gray>'s duels"
+    - "<gray>Wins: <green>{wins} <dark_gray>| <gray>Losses: <red>{losses} <dark_gray>| <gray>Draws: <white>{draws}"
+    - "<gray>Win rate: <white>{win_rate}% <dark_gray>| <gray>Streak: <gold>{streak} <dark_gray>| <gray>Best: <gold>{best_streak}"
+  no-permission: "<prefix><red>You don't have permission to do that."
+  players-only: "<prefix><red>Only a player can do that."
+  disabled: "<prefix><red>Duels are turned off."
+  reload: "<prefix><green>RexDuels reloaded. Running duels keep their kit and arena."
+  unknown-player: "<prefix><red>No player called <white>{player}<red> is online."
+  player-offline: "<prefix><red>That player is no longer online."
+  self: "<prefix><red>You can't duel yourself."
+  you-busy: "<prefix><red>You're already in a duel."
+  target-busy: "<prefix><white>{player} <red>is already in a duel."
+  target-toggled: "<prefix><white>{player} <red>isn't taking duel requests."
+  toggle-on: "<prefix><green>You'll get duel requests again."
+  toggle-off: "<prefix><gray>You won't get duel requests. Use <white>/duel toggle<gray> to turn them back on."
+  world-disabled: "<prefix><red>Duels can't be started from this world."
+  no-arenas: "<prefix><red>No arena is set up yet. Ask an admin to make one."
+  no-free-arena: "<prefix><red>All arenas are in use. Try <white>/duel accept<red> again in a moment."
+  no-kits: "<prefix><red>No kits are set up yet."
+  unknown-kit: "<prefix><red>There's no kit called <white>{kit}<red>. Use <white>/duel kits<red> to see them."
+  kit-no-permission: "<prefix><red>You can't use the {kit}<red> kit."
+  kits-list: "<prefix><gray>Kits: <white>{kits}"
+  no-wager: "none"
+  wager-disabled: "<prefix><red>Wagers are turned off."
+  wager-no-permission: "<prefix><red>You can't put money on duels."
+  wager-invalid: "<prefix><red><white>{amount}<red> isn't an amount. Use something like <white>500<red> or <white>2.5k<red>."
+  wager-min: "<prefix><red>The smallest wager is <white>{amount}<red>."
+  wager-max: "<prefix><red>The biggest wager is <white>{amount}<red>."
+  wager-not-enough: "<prefix><red>You don't have <white>{amount}<red>."
+  wager-cant-pay: "<prefix><red>The duel didn't start because <white>{player}<red> doesn't have <white>{amount}<red>. Nobody was charged."
+  economy-missing: "<prefix><red>No economy found. Install Vault and an economy plugin to use wagers."
+  request-sent: "<prefix><gray>You challenged <white>{target}<gray> with the {kit}<gray> kit. The request ends in {seconds}s."
+  request-received: "<prefix><white>{player} <gray>challenged you with the {kit}<gray> kit. <click:run_command:'/duel accept {player}'><hover:show_text:'<green>Accept'><green><bold>[Accept]</bold></green></hover></click> <click:run_command:'/duel deny {player}'><hover:show_text:'<red>Deny'><red><bold>[Deny]</bold></red></hover></click>"
+  request-wager: "<prefix><gold>Wager: <white>{wager}<gold> each. The winner takes both."
+  request-expired-sender: "<prefix><gray>Your challenge to <white>{player}<gray> ran out."
+  request-expired-target: "<prefix><gray>The challenge from <white>{player}<gray> ran out."
+  request-none: "<prefix><gray>You have no duel requests."
+  request-none-from: "<prefix><gray>You have no duel request from <white>{player}<gray>."
+  request-none-sent: "<prefix><gray>You haven't challenged anyone."
+  request-denied: "<prefix><gray>You declined <white>{player}<gray>'s challenge."
+  request-denied-sender: "<prefix><white>{player} <gray>declined your challenge."
+  request-cancelled: "<prefix><gray>You took back your challenge to <white>{player}<gray>."
+  request-cancelled-target: "<prefix><white>{player} <gray>took back their challenge."
+  starting: "<prefix><gray>Duel against <white>{opponent}<gray> in <white>{arena}<gray> with the {kit}<gray> kit. Your items are saved."
+  fight: "<prefix><red>Fight!"
+  wait-for-start: "<prefix><gray>The duel is still starting."
+  not-in-duel: "<prefix><gray>You're not in a duel."
+  command-blocked: "<prefix><red>You can't use that command during a duel."
+  win: "<prefix><green>You beat <white>{opponent}<green> with <white>{health}<green> hearts left. <gray>({time})"
+  win-quit: "<prefix><green>You win. <white>{opponent}<green> left the server."
+  win-forfeit: "<prefix><green>You win. <white>{opponent}<green> gave up."
+  lose: "<prefix><red>You lost to <white>{opponent}<red>."
+  lose-forfeit: "<prefix><red>You gave up the duel against <white>{opponent}<red>."
+  wager-won: "<prefix><gold>You won <white>{payout}<gold>."
+  wager-refunded: "<prefix><gray>Your wager of <white>{amount}<gray> was given back."
+  draw-time: "<prefix><gray>Time's up. The duel with <white>{opponent}<gray> is a draw."
+  cancelled: "<prefix><gray>The duel with <white>{opponent}<gray> was cancelled."
+  items-returned: "<prefix><gray>Your items from your last duel were given back."
+  broadcast: "<prefix><white>{winner} <gray>beat <white>{loser} <gray>in a duel with the {kit}<gray> kit."
+  broadcast-wager: "<prefix><white>{winner} <gray>beat <white>{loser} <gray>and won <gold>{payout}<gray>."
+  top-header: "<prefix><white>Most duel wins"
+  top-entry: "<gray>#{rank} <white>{player} <dark_gray>- <green>{wins} <gray>wins, <red>{losses} <gray>losses"
+  top-empty: "<gray>Nobody has won a duel yet."
+  stop-usage: "<prefix><gray>Use <white>/duel stop <player><gray>."
+  stop-none: "<prefix><white>{player} <gray>isn't in a duel."
+  stopped: "<prefix><gray>Stopped the duel between <white>{player}<gray> and <white>{opponent}<gray>. Wagers were given back."
+  invalid-name: "<prefix><red>Names can use letters, numbers, _ and -, up to 32 characters."
+  arena-usage: "<prefix><gray>Use <white>/duel arena create|setspawn <name> <1|2>|delete|enable|disable|tp|list<gray>."
+  arena-created: "<prefix><green>Arena <white>{arena}<green> made. Stand on each spawn and use <white>/duel arena setspawn {arena} 1<green> and <white>2<green>."
+  arena-exists: "<prefix><red>An arena called <white>{arena}<red> already exists."
+  arena-unknown: "<prefix><red>There's no arena called <white>{arena}<red>."
+  arena-spawn-set: "<prefix><green>Spawn <white>{spawn}<green> of <white>{arena}<green> set to where you stand."
+  arena-ready: "<prefix><green>Arena <white>{arena}<green> is ready."
+  arena-no-spawn: "<prefix><red>Spawn <white>{spawn}<red> of <white>{arena}<red> isn't set, or its world isn't loaded."
+  arena-deleted: "<prefix><green>Arena <white>{arena}<green> deleted."
+  arena-busy: "<prefix><red>Arena <white>{arena}<red> is in use. Try again after the duel."
+  arena-enabled: "<prefix><green>Arena <white>{arena}<green> turned on."
+  arena-disabled: "<prefix><gray>Arena <white>{arena}<gray> turned off. Running duels there finish normally."
+  arena-list-header: "<prefix><white>Arenas"
+  arena-list-empty: "<prefix><gray>No arenas yet. Make one with <white>/duel arena create <name><gray>."
+  arena-list-entry: "<gray>- <white>{arena} {status} <dark_gray>| <gray>1: {spawn1} <dark_gray>| <gray>2: {spawn2}"
+  arena-status-ready: "<green>ready"
+  arena-status-busy: "<yellow>in use"
+  arena-status-disabled: "<red>off"
+  arena-status-incomplete: "<red>needs spawns"
+  kit-usage: "<prefix><gray>Use <white>/duel kit save <name><gray>, <white>/duel kit delete <name><gray> or <white>/duel kit list<gray>."
+  kit-saved: "<prefix><green>Saved your inventory as the kit <white>{id}<green>. The item in your hand is its icon."
+  kit-deleted: "<prefix><green>Kit <white>{id}<green> deleted."
