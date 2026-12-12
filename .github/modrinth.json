@@ -1,0 +1,10 @@
+{
+  "title": "RexDuels",
+  "slug": "rexduels",
+  "summary": "1v1 duels for Paper, Purpur and Folia. Challenge a player, pick a kit and fight in an arena. Inventories are saved and given back, even after a crash.",
+  "categories": [
+    "minigame",
+    "social"
+  ],
+  "min_game_version": "1.21"
+}
