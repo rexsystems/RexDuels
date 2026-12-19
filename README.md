@@ -1,3 +1,7 @@
+<p align="center">
+  <img src=".github/icon.png" alt="RexDuels logo" width="128">
+</p>
+
 # RexDuels
 
 1v1 duels for Paper, Purpur, and Folia. Challenge a player with `/duel <player>`, pick a kit, and fight in an arena. Inventories are saved before the duel and given back after it, even if the server crashes.
