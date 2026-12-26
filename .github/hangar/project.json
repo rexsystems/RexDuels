@@ -1,0 +1,27 @@
+{
+  "name": "RexDuels",
+  "repo": "rexsystems/RexDuels",
+  "description": "1v1 duels with kits, arenas and Vault wagers",
+  "category": "games",
+  "keywords": [
+    "duels",
+    "pvp",
+    "1v1",
+    "kits",
+    "arena"
+  ],
+  "tags": [
+    "SUPPORTS_FOLIA"
+  ],
+  "files": [
+    {
+      "glob": "target/*.jar",
+      "platforms": [
+        "PAPER"
+      ]
+    }
+  ],
+  "min_versions": {
+    "PAPER": "1.21"
+  }
+}
